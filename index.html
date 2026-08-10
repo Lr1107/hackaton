@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relevo — Propuesta Hackathon Juvenil UNESCO 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Serif+4:ital@1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EDEAE0;
+    --paper-2:#E3DFD1;
+    --ink:#24261F;
+    --ink-soft:#55544A;
+    --ink-faint:#8B8A7E;
+    --verified:#1F6F5C;
+    --verified-bg:#E1EEE9;
+    --alert:#B14A22;
+    --alert-bg:#F4E3D8;
+    --structure:#2E4057;
+    --structure-bg:#E3E8ED;
+    --line:#C9C4B4;
+    --serif:'Source Serif 4', Georgia, serif;
+    --sans:'Space Grotesk', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--serif);
+    font-size:17px;
+    line-height:1.65;
+  }
+  ::selection{background:var(--verified-bg);color:var(--verified);}
+
+  a{color:var(--structure);}
+
+  /* --- header / masthead --- */
+  .masthead{
+    max-width:900px;
+    margin:0 auto;
+    padding:56px 28px 32px;
+    border-bottom:1.5px solid var(--ink);
+  }
+  .classification{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:28px;
+  }
+  .masthead h1{
+    font-family:var(--sans);
+    font-weight:700;
+    font-size:clamp(40px,7vw,64px);
+    line-height:0.98;
+    margin:0 0 6px;
+    letter-spacing:-0.01em;
+  }
+  .masthead .tagline{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:19px;
+    color:var(--ink-soft);
+    max-width:560px;
+    margin:14px 0 0;
+  }
+  .masthead .subject-line{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--ink-faint);
+    margin-top:22px;
+    letter-spacing:0.03em;
+  }
+
+  /* --- tab nav --- */
+  .tabnav{
+    position:sticky;
+    top:0;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+    z-index:10;
+    overflow-x:auto;
+    white-space:nowrap;
+    scrollbar-width:none;
+  }
+  .tabnav::-webkit-scrollbar{display:none;}
+  .tabnav-inner{
+    max-width:900px;
+    margin:0 auto;
+    padding:0 28px;
+    display:flex;
+  }
+  .tabnav a{
+    font-family:var(--mono);
+    font-size:12px;
+    text-decoration:none;
+    color:var(--ink-faint);
+    padding:14px 16px;
+    border-right:1px solid var(--line);
+    letter-spacing:0.02em;
+    transition:color .15s;
+  }
+  .tabnav a:first-child{padding-left:0;}
+  .tabnav a.active, .tabnav a:hover{color:var(--ink);}
+  .tabnav a.active{color:var(--verified);}
+
+  /* --- sections --- */
+  main{max-width:900px;margin:0 auto;padding:0 28px;}
+  section{
+    padding:56px 0;
+    border-bottom:1px solid var(--line);
+    scroll-margin-top:52px;
+  }
+  section:last-of-type{border-bottom:none;}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--verified);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  h2{
+    font-family:var(--sans);
+    font-weight:500;
+    font-size:clamp(26px,4vw,34px);
+    margin:0 0 22px;
+    letter-spacing:-0.01em;
+  }
+  h3{
+    font-family:var(--sans);
+    font-weight:500;
+    font-size:18px;
+    margin:0 0 8px;
+  }
+  p{margin:0 0 16px;color:var(--ink);}
+  p.lead{font-size:19px;color:var(--ink-soft);}
+
+  /* --- problema: capas --- */
+  .capas{display:flex;flex-direction:column;gap:14px;margin-top:28px;}
+  .capa{
+    display:grid;
+    grid-template-columns:64px 1fr;
+    gap:18px;
+    padding:18px 0;
+    border-top:1px solid var(--line);
+  }
+  .capa .num{font-family:var(--mono);font-size:13px;color:var(--ink-faint);padding-top:2px;}
+  .capa h3{margin-bottom:6px;}
+  .capa p{margin-bottom:0;font-size:15.5px;color:var(--ink-soft);}
+
+  /* --- mecanismo callout --- */
+  .pitch{
+    background:var(--ink);
+    color:var(--paper);
+    padding:32px;
+    border-radius:4px;
+    margin:24px 0;
+  }
+  .pitch .eyebrow{color:#B8D9CC;}
+  .pitch p{
+    font-family:var(--sans);
+    font-weight:500;
+    font-size:clamp(19px,2.6vw,24px);
+    color:var(--paper);
+    margin:0;
+    line-height:1.4;
+  }
+
+  .not-competing{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    margin-top:28px;
+  }
+  .nc-card{
+    padding:20px;
+    border:1px solid var(--line);
+    border-radius:4px;
+  }
+  .nc-card.no{border-color:var(--alert);background:var(--alert-bg);}
+  .nc-card.yes{border-color:var(--verified);background:var(--verified-bg);}
+  .nc-card .tag{
+    font-family:var(--mono);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    margin-bottom:8px;
+    display:block;
+  }
+  .nc-card.no .tag{color:var(--alert);}
+  .nc-card.yes .tag{color:var(--verified);}
+  .nc-card p{margin:0;font-size:15px;color:var(--ink);}
+
+  @media (max-width:640px){.not-competing{grid-template-columns:1fr;}}
+
+  /* --- flujo diagram --- */
+  .flow{margin-top:32px;}
+  .flow-node{
+    max-width:420px;
+    margin:0 auto;
+    padding:16px 20px;
+    background:var(--paper-2);
+    border:1px solid var(--ink);
+    border-radius:4px;
+    text-align:center;
+  }
+  .flow-node h3{margin-bottom:2px;}
+  .flow-node .ts{font-size:13px;color:var(--ink-soft);}
+  .flow-connector{
+    display:flex;
+    justify-content:center;
+    padding:8px 0;
+  }
+  .flow-connector::before{
+    content:'';
+    width:1px;
+    height:28px;
+    background:var(--ink-faint);
+  }
+  .flow-lanes{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin:0 auto;
+    max-width:760px;
+  }
+  .lane{
+    padding:16px;
+    border-radius:4px;
+    border:1px solid;
+  }
+  .lane.ble{background:var(--structure-bg);border-color:var(--structure);}
+  .lane.lora{background:var(--verified-bg);border-color:var(--verified);}
+  .lane.moto{background:var(--alert-bg);border-color:var(--alert);}
+  .lane .tag{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;display:block;}
+  .lane.ble .tag{color:var(--structure);}
+  .lane.lora .tag{color:var(--verified);}
+  .lane.moto .tag{color:var(--alert);}
+  .lane h3{font-size:15px;margin-bottom:4px;}
+  .lane p{font-size:13.5px;margin:0;color:var(--ink-soft);}
+  @media (max-width:640px){.flow-lanes{grid-template-columns:1fr;}}
+
+  .schema{
+    margin-top:32px;
+    border:1px solid var(--ink);
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .schema-row{
+    display:grid;
+    grid-template-columns:160px 1fr;
+    border-top:1px solid var(--line);
+  }
+  .schema-row:first-child{border-top:none;background:var(--ink);color:var(--paper);}
+  .schema-row:first-child div{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:10px 16px;}
+  .schema-row:not(:first-child) div{padding:12px 16px;font-size:14.5px;}
+  .schema-row div:first-child{font-family:var(--mono);color:var(--ink-soft);border-right:1px solid var(--line);}
+  .schema-row:first-child div:first-child{border-right:1px solid #444;color:#B8D9CC;}
+
+  /* --- capacitacion steps --- */
+  .steps{counter-reset:step;margin-top:28px;}
+  .step{
+    display:grid;
+    grid-template-columns:40px 1fr;
+    gap:16px;
+    padding:16px 0;
+    border-top:1px solid var(--line);
+  }
+  .step .stepnum{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--verified);
+    padding-top:2px;
+  }
+  .step h3{margin-bottom:4px;}
+  .step p{margin-bottom:0;font-size:15px;color:var(--ink-soft);}
+
+  /* --- criterios table --- */
+  .criterios{margin-top:28px;border:1px solid var(--ink);border-radius:4px;overflow:hidden;}
+  .crit-row{display:grid;grid-template-columns:200px 1fr;border-top:1px solid var(--line);}
+  .crit-row:first-child{border-top:none;}
+  .crit-row .label{
+    font-family:var(--sans);
+    font-weight:500;
+    font-size:14.5px;
+    padding:16px;
+    background:var(--paper-2);
+    border-right:1px solid var(--line);
+  }
+  .crit-row .desc{padding:16px;font-size:14.5px;color:var(--ink-soft);}
+  @media (max-width:640px){.crit-row{grid-template-columns:1fr;}.crit-row .label{border-right:none;border-bottom:1px solid var(--line);}}
+
+  /* --- faq accordion --- */
+  .faq-item{border-top:1px solid var(--line);}
+  .faq-item:last-child{border-bottom:1px solid var(--line);}
+  .faq-q{
+    width:100%;
+    text-align:left;
+    background:none;
+    border:none;
+    font-family:var(--sans);
+    font-weight:500;
+    font-size:16.5px;
+    color:var(--ink);
+    padding:18px 0;
+    cursor:pointer;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+  }
+  .faq-q .plus{
+    font-family:var(--mono);
+    font-size:18px;
+    color:var(--verified);
+    flex-shrink:0;
+    transition:transform .2s;
+  }
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .25s ease;
+  }
+  .faq-a p{padding-bottom:18px;font-size:15px;color:var(--ink-soft);max-width:640px;}
+
+  footer{
+    max-width:900px;
+    margin:0 auto;
+    padding:36px 28px 60px;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--ink-faint);
+    display:flex;
+    justify-content:space-between;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .faq-a{transition:none;}
+    .faq-q .plus{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="classification">
+    <span>Propuesta — Hackathon Juvenil UNESCO 2026</span>
+    <span>Tema: alfabetización mediática e informacional</span>
+  </div>
+  <h1>Relevo</h1>
+  <p class="tagline">Una red de jóvenes formados en verificación de información, que sigue funcionando cuando la conectividad se cae.</p>
+  <p class="subject-line">Nombre de trabajo — equipo por confirmar — Caracas, Venezuela</p>
+</div>
+
+<nav class="tabnav">
+  <div class="tabnav-inner" id="tabnav-inner">
+    <a href="#problema">01 — problema</a>
+    <a href="#mecanismo">02 — mecanismo</a>
+    <a href="#flujo">03 — flujo de canales</a>
+    <a href="#formacion">04 — formación de nodos</a>
+    <a href="#criterios">05 — criterios unesco</a>
+    <a href="#preguntas">06 — preguntas</a>
+  </div>
+</nav>
+
+<main>
+
+  <section id="problema">
+    <div class="eyebrow">01 — el problema</div>
+    <h2>Tres capas que colapsaron a la vez</h2>
+    <p class="lead">Durante la primera semana del terremoto del 24 de junio de 2026 en Venezuela, no falló un solo sistema: fallaron tres al mismo tiempo, y se retroalimentaron entre sí.</p>
+    <div class="capas">
+      <div class="capa">
+        <div class="num">01</div>
+        <div>
+          <h3>La infraestructura se rompió literalmente</h3>
+          <p>El cable submarino de fibra óptica que conecta a Venezuela con la red global se partió cerca de La Guaira, apagando cerca de la mitad de la capacidad de internet del país. Las redes móviles colapsaron por sobresaturación y la reparación completa tardó treinta días.</p>
+        </div>
+      </div>
+      <div class="capa">
+        <div class="num">02</div>
+        <div>
+          <h3>El poco canal que quedó se llenó de contenido falso</h3>
+          <p>Videos de otros países presentados como escombros venezolanos, alertas de tsunami recicladas de Japón 2011, imágenes generadas con inteligencia artificial y hasta denuncias falsas de secuestro de menores por parte de supuestos rescatistas. En una crisis, lo falso viaja más rápido que lo verificado.</p>
+        </div>
+      </div>
+      <div class="capa">
+        <div class="num">03</div>
+        <div>
+          <h3>La respuesta institucional fue contradictoria</h3>
+          <p>En las horas donde más se necesitaba información confiable, se impusieron restricciones adicionales al espacio digital, al punto de que la ONU pidió explícitamente proteger el acceso a internet durante la emergencia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mecanismo">
+    <div class="eyebrow">02 — el mecanismo</div>
+    <h2>No es un mapa nuevo. Es la tubería que le faltó a los mapas que ya existían</h2>
+    <p>Durante ese mismo terremoto surgieron al menos media docena de plataformas ciudadanas de mapeo colaborativo. Todas comparten el mismo punto ciego: son sitios web que dependen de la misma internet que sabemos que colapsó, y su información no está verificada en el origen.</p>
+    <div class="pitch">
+      <div class="eyebrow">la propuesta en una frase</div>
+      <p>Ayudamos a comunidades afectadas por un desastre a ubicar zonas seguras, puntos de ayuda y población vulnerable, mediante una red de jóvenes entrenados en verificación que transmite reportes sin depender de internet, en las horas en que más se necesita.</p>
+    </div>
+    <div class="not-competing">
+      <div class="nc-card no">
+        <span class="tag">lo que no es</span>
+        <p>Una plataforma más de mapeo colaborativo compitiendo por usuarios con las que ya existen.</p>
+      </div>
+      <div class="nc-card yes">
+        <span class="tag">lo que sí es</span>
+        <p>El canal de datos verificados de las primeras 72 horas, que alimenta esas plataformas cuando la conectividad regresa.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="flujo">
+    <div class="eyebrow">03 — flujo de canales</div>
+    <h2>Un reporte, tres formas posibles de moverse</h2>
+    <p>El protocolo no depende de un solo canal. Cada nodo usa el que tenga disponible en el momento, y todos convergen en el mismo punto.</p>
+
+    <div class="flow">
+      <div class="flow-node">
+        <h3>Nodo joven verificador</h3>
+        <div class="ts">Recoge y verifica el reporte en su cuadra</div>
+      </div>
+      <div class="flow-connector"></div>
+      <div class="flow-lanes">
+        <div class="lane ble">
+          <span class="tag">relay ble</span>
+          <h3>Teléfono a teléfono</h3>
+          <p>Mensajería en malla por Bluetooth, sin torres ni datos móviles. Base: SDKs abiertos ya probados.</p>
+        </div>
+        <div class="lane lora">
+          <span class="tag">malla lora</span>
+          <h3>Kit del nodo</h3>
+          <p>Firmware abierto (Meshtastic) sobre chips de bajo costo, varios kilómetros de alcance sin celular.</p>
+        </div>
+        <div class="lane moto">
+          <span class="tag">corredor</span>
+          <h3>Motorizado</h3>
+          <p>Reporte en papel, llevado físicamente cuando ningún canal digital está disponible.</p>
+        </div>
+      </div>
+      <div class="flow-connector"></div>
+      <div class="flow-node">
+        <h3>Punto de sincronización</h3>
+        <div class="ts">Señal, satélite o wifi disponible</div>
+      </div>
+      <div class="flow-connector"></div>
+      <div class="flow-node">
+        <h3>Plataformas existentes</h3>
+        <div class="ts">El mapa verificado central se actualiza</div>
+      </div>
+    </div>
+
+    <div class="schema">
+      <div class="schema-row">
+        <div>campo</div>
+        <div>qué guarda</div>
+      </div>
+      <div class="schema-row">
+        <div>categoría</div>
+        <div>zona segura / punto de acopio / población vulnerable / necesidad específica</div>
+      </div>
+      <div class="schema-row">
+        <div>ubicación</div>
+        <div>referencia aproximada — calle, sector o punto conocido</div>
+      </div>
+      <div class="schema-row">
+        <div>id verificador</div>
+        <div>identificador del nodo que confirmó el dato, para trazabilidad</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="formacion">
+    <div class="eyebrow">04 — formación de nodos</div>
+    <h2>Cómo se entrena a un nodo antes de que ocurra el próximo desastre</h2>
+    <p>La red no se improvisa en medio de la emergencia. Se forma, se practica y se mantiene activa de antemano.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="stepnum">01</div>
+        <div>
+          <h3>Selección desde redes juveniles que ya existen</h3>
+          <p>Scouts, pastorales juveniles, consejos estudiantiles, brigadas universitarias: la legitimidad ante la comunidad ya está ganada, no hay que construirla desde cero.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="stepnum">02</div>
+        <div>
+          <h3>Módulo de verificación de información</h3>
+          <p>Triangular una fuente antes de reportarla y reconocer patrones de contenido fabricado, usando casos reales del terremoto de junio de 2026 como material de práctica.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="stepnum">03</div>
+        <div>
+          <h3>Protocolo de reporte estandarizado</h3>
+          <p>Llenar el formato mínimo en menos de un minuto, tanto en la app como en el respaldo de papel.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="stepnum">04</div>
+        <div>
+          <h3>Manejo del canal técnico disponible</h3>
+          <p>Práctica con los tres canales, para que nadie dependa de uno solo.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="stepnum">05</div>
+        <div>
+          <h3>Ética y límites del rol</h3>
+          <p>Qué datos personales no exponer, y cuándo escalar a un adulto o un profesional en vez de intentar resolverlo solo.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="stepnum">06</div>
+        <div>
+          <h3>Simulacro periódico y credencial visible</h3>
+          <p>El protocolo se repite como un simulacro de incendio, y cada nodo es reconocible de inmediato por su comunidad.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="criterios">
+    <div class="eyebrow">05 — criterios unesco</div>
+    <h2>Cómo responde la propuesta a cada criterio de evaluación</h2>
+    <div class="criterios">
+      <div class="crit-row"><div class="label">Innovación</div><div class="desc">Canal de datos verificado que opera sin internet en las primeras 72 horas y alimenta plataformas existentes en vez de duplicarlas.</div></div>
+      <div class="crit-row"><div class="label">Alineación con MIL</div><div class="desc">Forma a jóvenes en verificación de fuentes aplicada en tiempo real, no solo teoría de alfabetización mediática.</div></div>
+      <div class="crit-row"><div class="label">Factibilidad</div><div class="desc">Se apoya en tecnología abierta ya probada y en redes juveniles ya organizadas, sin infraestructura nueva que construir desde cero.</div></div>
+      <div class="crit-row"><div class="label">Sostenibilidad</div><div class="desc">Programa permanente con simulacros periódicos, integrado a organizaciones existentes, activo aunque no haya un desastre en curso.</div></div>
+      <div class="crit-row"><div class="label">Calidad de presentación</div><div class="desc">Protocolo claro, con roles, pasos y un flujo de información visualmente trazable.</div></div>
+      <div class="crit-row"><div class="label">Inclusión</div><div class="desc">Prioriza identificar población vulnerable y no depende de tener un teléfono de última generación ni conectividad.</div></div>
+      <div class="crit-row"><div class="label">Impacto social</div><div class="desc">Reduce el tiempo entre que existe una necesidad real y que llega a quien la necesita.</div></div>
+    </div>
+  </section>
+
+  <section id="preguntas">
+    <div class="eyebrow">06 — preguntas frecuentes</div>
+    <h2>Lo que probablemente pregunte el jurado</h2>
+    <div id="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">¿Qué pasa si un nodo reporta información falsa o se equivoca?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Cada reporte queda ligado al identificador del nodo que lo hizo, así que los errores son rastreables y corregibles. Además, la capacitación en verificación reduce el riesgo desde el origen, en vez de depender solo de moderación posterior.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Cómo se financia el kit LoRa y la capacitación?<span class="plus">+</span></button>
+        <div class="faq-a"><p>El costo por dispositivo es bajo, pensado para financiarse vía alianzas con las mismas organizaciones juveniles anfitrionas, ONGs de respuesta a desastres o gobiernos locales, no como un gasto recurrente masivo.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Por qué no usar una de las plataformas que ya existen?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Esas plataformas dependen de internet estable y de reportes sin verificación de origen. Esta propuesta es el canal que les faltó para las primeras 72 horas sin conectividad, y se conecta con ellas en vez de competir.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Cómo protegen la privacidad de las personas reportadas?<span class="plus">+</span></button>
+        <div class="faq-a"><p>El formato de reporte excluye datos personales innecesarios por diseño, y el módulo de ética define explícitamente qué no se debe exponer en un reporte público.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Es replicable fuera de Venezuela?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Sí. El mecanismo, nodos humanos entrenados más un canal de bajo ancho de banda más verificación en origen, no depende de ninguna institución venezolana específica. Funciona igual en cualquier país con infraestructura frágil o alta exposición a desastres.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Qué pasa si no hay suficientes jóvenes voluntarios en una zona?<span class="plus">+</span></button>
+        <div class="faq-a"><p>El protocolo no depende de cobertura total. Incluso un nodo por sector amplía radicalmente lo que existía antes, que era nada, y la red crece con el tiempo mediante los mismos simulacros de formación.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Cómo llega la información verificada a las autoridades o equipos de rescate reales?<span class="plus">+</span></button>
+        <div class="faq-a"><p>A través del punto de sincronización, que alimenta tanto las plataformas ciudadanas existentes como, cuando es posible, canales oficiales de gestión de emergencias.</p></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>Relevo — borrador de trabajo</span>
+  <span>Hackathon Juvenil UNESCO 2026</span>
+</footer>
+
+<script>
+  document.querySelectorAll('.faq-q').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const item = btn.parentElement;
+      const answer = item.querySelector('.faq-a');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(open=>{
+        if(open!==item){
+          open.classList.remove('open');
+          open.querySelector('.faq-a').style.maxHeight = null;
+        }
+      });
+      if(isOpen){
+        item.classList.remove('open');
+        answer.style.maxHeight = null;
+      } else {
+        item.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    });
+  });
+
+  const links = document.querySelectorAll('.tabnav a');
+  const sections = document.querySelectorAll('main section');
+  if('IntersectionObserver' in window){
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          links.forEach(l=>l.classList.remove('active'));
+          const match = document.querySelector('.tabnav a[href="#'+entry.target.id+'"]');
+          if(match) match.classList.add('active');
+        }
+      });
+    },{rootMargin:'-40% 0px -50% 0px'});
+    sections.forEach(s=>obs.observe(s));
+  }
+</script>
+
+</body>
+</html>
